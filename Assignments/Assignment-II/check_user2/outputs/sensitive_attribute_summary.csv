@@ -1,0 +1,10 @@
+attribute,group,count,percentage
+personal_status_and_sex,A91,50,0.05
+personal_status_and_sex,A92,310,0.31
+personal_status_and_sex,A93,548,0.548
+personal_status_and_sex,A94,92,0.092
+personal_status_and_sex,A95,0,0.0
+foreign_worker,A201,963,0.963
+foreign_worker,A202,37,0.037
+age_group,<25,149,0.149
+age_group,>=25,851,0.851

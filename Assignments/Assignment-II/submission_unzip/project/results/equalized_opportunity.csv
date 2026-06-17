@@ -1,0 +1,6 @@
+group,group_label,group_size,actual_positive_count,true_positive_count,true_positive_rate
+A91,male_divorced_separated,8,3,2,0.6667
+A92,female_divorced_separated_married,60,40,30,0.75
+A93,male_single,112,84,67,0.7976
+A94,male_married_widowed,20,13,12,0.9231
+A95,female_single,0,0,0,

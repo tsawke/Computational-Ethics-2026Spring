@@ -1,0 +1,5 @@
+{
+  "official_tf_benchmark_run": true,
+  "official_benchmark_status_file": "results/official_benchmark_status.json",
+  "note": "The final submission uses the official Keras benchmark predictions in official_benchmark_predictions.csv. This file is kept only as a compatibility pointer for older helper scripts."
+}

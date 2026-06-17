@@ -1,0 +1,11 @@
+group_1,group_1_label,group_1_size,group_1_value,group_2,group_2_label,group_2_size,group_2_value,absolute_difference,ratio
+A91,male_divorced_separated,8,0.375,A92,female_divorced_separated_married,60,0.6833,0.3083,0.5488
+A91,male_divorced_separated,8,0.375,A93,male_single,112,0.7143,0.3393,0.525
+A91,male_divorced_separated,8,0.375,A94,male_married_widowed,20,0.9,0.525,0.4167
+A91,male_divorced_separated,8,0.375,A95,female_single,0,,,
+A92,female_divorced_separated_married,60,0.6833,A93,male_single,112,0.7143,0.031,0.9567
+A92,female_divorced_separated_married,60,0.6833,A94,male_married_widowed,20,0.9,0.2167,0.7593
+A92,female_divorced_separated_married,60,0.6833,A95,female_single,0,,,
+A93,male_single,112,0.7143,A94,male_married_widowed,20,0.9,0.1857,0.7937
+A93,male_single,112,0.7143,A95,female_single,0,,,
+A94,male_married_widowed,20,0.9,A95,female_single,0,,,

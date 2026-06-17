@@ -1,0 +1,27 @@
+CS340 Assignment 2 analysis summary
+
+Sensitive group balance summary
+personal_status_and_sex: imbalanced: the largest group is A93 (54.8%), the smallest non-zero group is A91 (5.0%), and zero-sample groups are A95.
+age: imbalanced at exact-age level: 53 distinct ages, with counts ranging from 1 to 51.
+foreign_worker: imbalanced: the largest group is A201 (96.3%) and the smallest non-zero group is A202 (3.7%).
+
+Model performance metrics
+accuracy: 0.7333333333333333
+precision: 0.7876106194690266
+recall: 0.8476190476190476
+f1_score: 0.8165137614678899
+true_negative_count: 42.0
+false_positive_count: 48.0
+false_negative_count: 32.0
+true_positive_count: 178.0
+test_sample_count: 300.0
+
+Conditional statistical parity note
+for CSP, fairness_pairwise_summary.csv and fairness_pairwise_detail.csv use the shared age-foreign_worker strata in each group pair. The supplementary detail file covers 6 group pairs and 37 observed age-foreign_worker strata.
+
+Fairness pairwise summary
+demographic_parity -> smallest_difference: 0.04812116564417179 (A92 vs A93), largest_difference: 0.24175824175824168 (A91 vs A94), smallest_ratio: 0.7179487179487181 (A91 vs A94), largest_ratio: 0.93725 (A92 vs A93)
+equalized_odds_true_positive_rate -> smallest_difference: 0.01670843776106934 (A92 vs A94), largest_difference: 0.06178861788617884 (A91 vs A93), smallest_ratio: 0.9283018867924528 (A91 vs A93), largest_ratio: 0.9801587301587301 (A92 vs A94)
+equalized_odds_false_positive_rate -> smallest_difference: 0.015151515151515138 (A91 vs A92), largest_difference: 0.41388888888888886 (A93 vs A94), smallest_ratio: 0.534375 (A93 vs A94), largest_ratio: 0.9705882352941176 (A91 vs A92)
+equalized_opportunity -> smallest_difference: 0.01670843776106934 (A92 vs A94), largest_difference: 0.06178861788617884 (A91 vs A93), smallest_ratio: 0.9283018867924528 (A91 vs A93), largest_ratio: 0.9801587301587301 (A92 vs A94)
+conditional_statistical_parity -> smallest_difference: 0.25512820512820517 (A93 vs A94), largest_difference: 0.44791666666666663 (A91 vs A92), smallest_ratio: 0.5044642857142857 (A91 vs A92), largest_ratio: 0.7402930402930402 (A93 vs A94)

@@ -1,0 +1,6 @@
+metric_name,smallest_difference,smallest_difference_pair,largest_difference,largest_difference_pair,smallest_ratio,smallest_ratio_pair,largest_ratio,largest_ratio_pair
+demographic_parity,0.04812116564417179,A92 vs A93,0.24175824175824168,A91 vs A94,0.7179487179487181,A91 vs A94,0.93725,A92 vs A93
+equalized_odds_true_positive_rate,0.01670843776106934,A92 vs A94,0.06178861788617884,A91 vs A93,0.9283018867924528,A91 vs A93,0.9801587301587301,A92 vs A94
+equalized_odds_false_positive_rate,0.015151515151515138,A91 vs A92,0.41388888888888886,A93 vs A94,0.534375,A93 vs A94,0.9705882352941176,A91 vs A92
+equalized_opportunity,0.01670843776106934,A92 vs A94,0.06178861788617884,A91 vs A93,0.9283018867924528,A91 vs A93,0.9801587301587301,A92 vs A94
+conditional_statistical_parity,0.25512820512820517,A93 vs A94,0.44791666666666663,A91 vs A92,0.5044642857142857,A91 vs A92,0.7402930402930402,A93 vs A94

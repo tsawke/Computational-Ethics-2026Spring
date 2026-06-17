@@ -1,0 +1,3 @@
+model,split,group,TP,FP,TN,FN
+Robust_Ensemble_Proposed,official_holdout,Male,27790,5682,26699,3393
+Robust_Ensemble_Proposed,official_holdout,Female,22402,8544,29767,5106

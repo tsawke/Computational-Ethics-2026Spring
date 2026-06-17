@@ -1,0 +1,3 @@
+model,split,group,TP,FP,TN,FN
+Official_Keras_Benchmark,test,Male,27784,5953,26428,3399
+Official_Keras_Benchmark,test,Female,22075,8427,29884,5433

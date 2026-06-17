@@ -1,0 +1,73 @@
+{
+  "candidate_id": "single__lgbm_r4_sex_joint_Female_b1p05|cal=sigmoid__w_1.00__sliced_group_threshold",
+  "ensemble_type": "single",
+  "components": [
+    "lgbm_r4_sex_joint_Female_b1p05|cal=sigmoid"
+  ],
+  "weights": [
+    1.0
+  ],
+  "calibration": "sigmoid",
+  "postprocess": "group_threshold",
+  "thresholds": {
+    "global": 0.5,
+    "Male": 0.4225,
+    "Female": 0.545
+  },
+  "reject_band": 0.0,
+  "base_specs": [
+    {
+      "base_id": "lgbm_r4_sex_joint_Female_b1p05",
+      "family": "lightgbm",
+      "params": {
+        "num_leaves": 127,
+        "max_depth": 8,
+        "learning_rate": 0.05,
+        "n_estimators": 600,
+        "min_child_samples": 20,
+        "reg_alpha": 0.0,
+        "reg_lambda": 0.1,
+        "subsample": 0.85,
+        "colsample_bytree": 0.85
+      },
+      "include_sex": true,
+      "weight_mode": "joint",
+      "boost_group": "Female",
+      "boost_factor": 1.05,
+      "alpha": 0.0
+    }
+  ],
+  "cv_mean_improved_count": 8.733333333333333,
+  "cv_min_improved_count": 6.0,
+  "cv_std_improved_count": 2.016597794967223,
+  "cv_lower_confidence_count": 6.716735538366109,
+  "cv_mean_signed_margin_sum": 0.08869743705928612,
+  "cv_mean_accuracy": 0.8248688322193521,
+  "cv_mean_auc": 0.9061276226191514,
+  "cv_mean_balanced_accuracy": 0.8259949565860663,
+  "cv_mean_equalized_odds_gap": 0.0769564091361698,
+  "cv_mean_average_odds_gap": 0.05758724874325591,
+  "cv_mean_selection_rate_gap": 0.022955522980491718,
+  "official_holdout_used_for_selection": false,
+  "cv_audit_fold_count": 15.0,
+  "cv_audit_mean_improved_count": 8.733333333333333,
+  "cv_audit_min_improved_count": 6.0,
+  "cv_audit_std_improved_count": 2.016597794967223,
+  "cv_audit_mean_signed_margin_sum": 0.08869743705928612,
+  "cv_audit_note": "Post-freeze audit of the unchanged frozen candidate across the actual 5 folds x 3 repeats inside the official training split.",
+  "cv_audit_mean_utility_loss_vs_fold_baseline": -0.0033215211202590597,
+  "cv_audit_mean_accuracy": 0.8248688322193521,
+  "cv_audit_mean_balanced_accuracy": 0.8259949565860663,
+  "cv_audit_mean_auc": 0.9061276226191514,
+  "cv_audit_mean_f1": 0.8132118510353818,
+  "cv_audit_mean_precision": 0.7894746356747784,
+  "cv_audit_mean_sex_accuracy_gap_abs": 0.06080404060191608,
+  "cv_audit_mean_sex_auc_gap_abs": 0.05107365415905659,
+  "cv_audit_mean_selection_rate_gap_abs": 0.022955522980491718,
+  "cv_audit_mean_false_negative_rate_gap_abs": 0.03821808835034203,
+  "cv_audit_mean_false_positive_rate_gap_abs": 0.0769564091361698,
+  "cv_audit_mean_true_positive_rate_gap_abs": 0.03821808835034203,
+  "cv_audit_mean_equalized_odds_gap": 0.0769564091361698,
+  "cv_audit_mean_average_odds_gap": 0.05758724874325591,
+  "sliced_threshold_note": "Transparent post-processing thresholds; a metric must improve for both Male and Female slices."
+}

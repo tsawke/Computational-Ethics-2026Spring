@@ -1,0 +1,14 @@
+metric,direction,high_is_better,low_is_better,equal_is_pass,benchmark_male,proposed_male,improved_male,benchmark_female,proposed_female,improved_female,improved,benchmark_source
+example_count,equal,False,False,True,63564.0,63564.0,True,65819.0,65819.0,True,True,official
+accuracy,high,True,False,False,0.8528726952362973,0.8572305078346234,True,0.7894225071787782,0.792613075251827,True,True,official
+balanced_accuracy,high,True,False,False,0.853577961826788,0.8578587207627983,True,0.7912654425261685,0.7956821914014933,True,True,official
+auc,high,True,False,False,0.9245283044934872,0.9287340607101996,True,0.8713145624374559,0.8746316229168982,True,True,official
+f1,high,True,False,False,0.8559457794208257,0.8596396257056684,True,0.7610756766074814,0.7664830464981011,True,True,official
+precision,high,True,False,False,0.8235468476746599,0.8302461759082218,True,0.7237230345551111,0.7239061591158793,True,True,official
+recall,high,True,False,False,0.8909983003559632,0.8911907128884328,True,0.8024938199796423,0.81438127090301,True,True,official
+false_negative_rate,low,False,True,False,0.10900169964403682,0.1088092871115672,True,0.19750618002035772,0.18561872909698995,True,True,official
+false_positive_rate,low,False,True,False,0.1838423767023872,0.17547327136283622,True,0.21996293492730548,0.22301688810002349,False,False,official
+true_negative_rate,high,True,False,False,0.8161576232976128,0.8245267286371638,True,0.7800370650726945,0.7769831118999765,False,False,official
+true_positive_rate,high,True,False,False,0.8909983003559632,0.8911907128884328,True,0.8024938199796423,0.81438127090301,True,True,official
+negative_predictive_value,high,True,False,False,0.886042847084856,0.8872457796091985,True,0.8461647365291503,0.8535830011756946,True,True,official
+error_rate,low,False,True,False,0.14712730476370273,0.1427694921653766,True,0.21057749282122185,0.207386924748173,True,True,official

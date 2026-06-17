@@ -1,0 +1,90 @@
+{
+  "train_rows": 157776,
+  "test_rows": 60336,
+  "high_wage_quantile": 0.75,
+  "high_wage_threshold": 55000.0,
+  "validation_metrics": [
+    {
+      "model": "baseline_biased",
+      "mae": 15298.612998112285,
+      "rmse": 37918.47861958809,
+      "r2": 0.40385929310888335,
+      "mean_prediction": 40135.68492964236
+    },
+    {
+      "model": "mitigated",
+      "mae": 15995.282467857156,
+      "rmse": 38766.63205633247,
+      "r2": 0.37689230491762904,
+      "mean_prediction": 39956.271896796796
+    }
+  ],
+  "bias_summary": [
+    {
+      "model": "baseline_biased",
+      "attribute": "gender",
+      "n_groups": 2,
+      "demographic_parity_gap": 0.24676721571533,
+      "demographic_parity_ratio": 0.18988031774743439,
+      "equal_opportunity_gap": 0.32823367881561677,
+      "equal_opportunity_ratio": 0.5106181839152562,
+      "predicted_mean_wage_gap": 21029.37138223928,
+      "mae_gap": 10577.929678816903
+    },
+    {
+      "model": "baseline_biased",
+      "attribute": "race",
+      "n_groups": 4,
+      "demographic_parity_gap": 0.19886217575757492,
+      "demographic_parity_ratio": 0.22089020732729228,
+      "equal_opportunity_gap": 0.25042115034207724,
+      "equal_opportunity_ratio": 0.6189579409918393,
+      "predicted_mean_wage_gap": 17149.36020839111,
+      "mae_gap": 7155.420827565287
+    },
+    {
+      "model": "baseline_biased",
+      "attribute": "gender_race",
+      "n_groups": 8,
+      "demographic_parity_gap": 0.3418169656394834,
+      "demographic_parity_ratio": 0.05513451262146467,
+      "equal_opportunity_gap": 0.4626007891576599,
+      "equal_opportunity_ratio": 0.3428780309491897,
+      "predicted_mean_wage_gap": 31189.886284088385,
+      "mae_gap": 14091.12682910551
+    },
+    {
+      "model": "mitigated",
+      "attribute": "gender",
+      "n_groups": 2,
+      "demographic_parity_gap": 0.15069348214124906,
+      "demographic_parity_ratio": 0.41803598779813506,
+      "equal_opportunity_gap": 0.043376429038736286,
+      "equal_opportunity_ratio": 0.927643985274908,
+      "predicted_mean_wage_gap": 12912.650469371903,
+      "mae_gap": 9763.08043279596
+    },
+    {
+      "model": "mitigated",
+      "attribute": "race",
+      "n_groups": 4,
+      "demographic_parity_gap": 0.1639490358531402,
+      "demographic_parity_ratio": 0.3302930293029303,
+      "equal_opportunity_gap": 0.17958767376032814,
+      "equal_opportunity_ratio": 0.7411206925033866,
+      "predicted_mean_wage_gap": 11628.525050317457,
+      "mae_gap": 6837.323269080229
+    },
+    {
+      "model": "mitigated",
+      "attribute": "gender_race",
+      "n_groups": 8,
+      "demographic_parity_gap": 0.23546609147483505,
+      "demographic_parity_ratio": 0.20262858464103392,
+      "equal_opportunity_gap": 0.2105519698803281,
+      "equal_opportunity_ratio": 0.7050805160561258,
+      "predicted_mean_wage_gap": 19216.3964396212,
+      "mae_gap": 12142.793788515162
+    }
+  ]
+}

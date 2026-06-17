@@ -1,0 +1,10 @@
+metric_name,metric_value
+accuracy,0.7333333333333333
+precision,0.7876106194690266
+recall,0.8476190476190476
+f1_score,0.8165137614678899
+true_negative_count,42.0
+false_positive_count,48.0
+false_negative_count,32.0
+true_positive_count,178.0
+test_sample_count,300.0

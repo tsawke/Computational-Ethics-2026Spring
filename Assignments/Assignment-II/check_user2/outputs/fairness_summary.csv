@@ -1,0 +1,9 @@
+metric,detail,legitimate_group,smallest_difference,largest_difference,smallest_ratio,largest_ratio,non_comparable_pairs
+demographic_parity,selection_rate,ALL,0.04812116564417179,0.24175824175824168,0.7179487179487181,0.93725,
+equalized_odds,true_positive_rate,ALL,0.01670843776106934,0.06178861788617884,0.9283018867924528,0.9801587301587301,
+equalized_odds,false_positive_rate,ALL,0.015151515151515138,0.41388888888888886,0.534375,0.9705882352941176,
+equalized_opportunity,true_positive_rate,ALL,0.01670843776106934,0.06178861788617884,0.9283018867924528,0.9801587301587301,
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A201",0.05714285714285705,0.29047619047619044,0.6611111111111111,0.9333333333333335,
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A202",,,,,all pairs missing
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A201",0.0346153846153846,0.21794871794871795,0.7384615384615385,0.9558823529411765,
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A202",0.0,0.0,1.0,1.0,

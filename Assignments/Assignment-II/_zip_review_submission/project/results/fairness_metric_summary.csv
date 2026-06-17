@@ -1,0 +1,5 @@
+metric,smallest_difference,largest_difference,smallest_ratio,largest_ratio,smallest_difference_pair,largest_difference_pair,smallest_ratio_pair,largest_ratio_pair,smallest_difference_common_strata_count,largest_difference_common_strata_count,smallest_difference_common_support_sample_count,largest_difference_common_support_sample_count,smallest_ratio_common_strata_count,largest_ratio_common_strata_count,smallest_ratio_common_support_sample_count,largest_ratio_common_support_sample_count
+demographic_parity,0.031,0.525,0.4167,0.9567,A92 vs A93,A91 vs A94,A91 vs A94,A92 vs A93,,,,,,,,
+equalized_odds,0.0857,0.6571,0.2333,0.8442,A92 vs A93,A91 vs A94,A91 vs A94,A92 vs A93,,,,,,,,
+equalized_opportunity,0.0476,0.2564,0.7222,0.9403,A92 vs A93,A91 vs A94,A91 vs A94,A92 vs A93,,,,,,,,
+conditional_statistical_parity,0.0,0.7812,0.0,1.0,A91 vs A94,A91 vs A92,A91 vs A92,A91 vs A94,1.0,3.0,3.0,7.0,3.0,1.0,7.0,3.0

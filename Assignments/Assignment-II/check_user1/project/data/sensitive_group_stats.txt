@@ -1,0 +1,39 @@
+German Credit sensitive group summary
+
+[personal_status_and_sex]
+personal_status_and_sex  sample_count                   personal_status_label  percentage
+                    A91            50              male_divorced_or_separated       0.050
+                    A92           310 female_divorced_or_separated_or_married       0.310
+                    A93           548                             male_single       0.548
+                    A94            92                 male_married_or_widowed       0.092
+
+[age_group]
+age_group  sample_count  percentage
+    18-25           190       0.190
+    26-35           398       0.398
+    36-55           341       0.341
+      56+            71       0.071
+
+[foreign_worker]
+foreign_worker  sample_count foreign_worker_label  percentage
+          A201           963                  yes       0.963
+          A202            37                   no       0.037
+
+[personal_status_and_sex vs credit_risk_label]
+personal_status_and_sex       bad      good
+                    A91 40.000000 60.000000
+                    A92 35.161290 64.838710
+                    A93 26.642336 73.357664
+                    A94 27.173913 72.826087
+
+[age_group vs credit_risk_label]
+age_group       bad      good
+    18-25 42.105263 57.894737
+    26-35 29.648241 70.351759
+    36-55 24.340176 75.659824
+      56+ 26.760563 73.239437
+
+[foreign_worker vs credit_risk_label]
+foreign_worker       bad      good
+          A201 30.737279 69.262721
+          A202 10.810811 89.189189

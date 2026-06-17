@@ -1,0 +1,18 @@
+pandas
+numpy
+scikit-learn
+lightgbm
+catboost
+matplotlib
+nbformat
+nbconvert
+reportlab
+python-pptx
+fairlearn
+jupyter
+
+tensorflow==2.15; python_version < "3.12"
+tensorflow-model-remediation; python_version < "3.12"
+fairness-indicators==0.46.0; python_version < "3.12"
+tensorflow-model-analysis==0.46.0; python_version < "3.12"
+tensorflow-data-validation==1.15.1; python_version < "3.12"

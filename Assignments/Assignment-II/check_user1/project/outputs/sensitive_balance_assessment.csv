@@ -1,0 +1,4 @@
+sensitive_feature,group_count,largest_group_name,largest_group_label,largest_group_sample_count,largest_group_percentage,smallest_nonzero_group_name,smallest_nonzero_group_label,smallest_nonzero_group_sample_count,smallest_nonzero_group_percentage,zero_sample_group_count,zero_sample_group_names,balance_assessment
+personal_status_and_sex,5,A93,male_single,548,0.548,A91,male_divorced_or_separated,50,0.05,1,A95,"imbalanced: the largest group is A93 (54.8%), the smallest non-zero group is A91 (5.0%), and zero-sample groups are A95."
+age,53,27,27,51,0.051,70,70,1,0.001,0,,"imbalanced at exact-age level: 53 distinct ages, with counts ranging from 1 to 51."
+foreign_worker,2,A201,yes,963,0.963,A202,no,37,0.037,0,,imbalanced: the largest group is A201 (96.3%) and the smallest non-zero group is A202 (3.7%).

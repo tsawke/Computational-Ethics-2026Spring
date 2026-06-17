@@ -1,0 +1,41 @@
+metric,detail,legitimate_group,sensitive_group,eligible_count,positive_count,indicator_value
+demographic_parity,selection_rate,ALL,A91,13,8,0.6153846153846154
+demographic_parity,selection_rate,ALL,A92,96,69,0.71875
+demographic_parity,selection_rate,ALL,A93,163,125,0.7668711656441718
+demographic_parity,selection_rate,ALL,A94,28,24,0.8571428571428571
+demographic_parity,selection_rate,ALL,A95,0,0,
+equalized_odds,true_positive_rate,ALL,A91,5,4,0.8
+equalized_odds,true_positive_rate,ALL,A92,63,52,0.8253968253968254
+equalized_odds,true_positive_rate,ALL,A93,123,106,0.8617886178861789
+equalized_odds,true_positive_rate,ALL,A94,19,16,0.8421052631578947
+equalized_odds,true_positive_rate,ALL,A95,0,0,
+equalized_odds,false_positive_rate,ALL,A91,8,4,0.5
+equalized_odds,false_positive_rate,ALL,A92,33,17,0.5151515151515151
+equalized_odds,false_positive_rate,ALL,A93,40,19,0.475
+equalized_odds,false_positive_rate,ALL,A94,9,8,0.8888888888888888
+equalized_odds,false_positive_rate,ALL,A95,0,0,
+equalized_opportunity,true_positive_rate,ALL,A91,5,4,0.8
+equalized_opportunity,true_positive_rate,ALL,A92,63,52,0.8253968253968254
+equalized_opportunity,true_positive_rate,ALL,A93,123,106,0.8617886178861789
+equalized_opportunity,true_positive_rate,ALL,A94,19,16,0.8421052631578947
+equalized_opportunity,true_positive_rate,ALL,A95,0,0,
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A201",A91,0,0,
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A201",A92,30,17,0.5666666666666667
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A201",A93,10,8,0.8
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A201",A94,7,6,0.8571428571428571
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A201",A95,0,0,
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A202",A91,0,0,
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A202",A92,0,0,
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A202",A93,0,0,
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A202",A94,0,0,
+conditional_statistical_parity,selection_rate,"age_group=<25, foreign_worker=A202",A95,0,0,
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A201",A91,13,8,0.6153846153846154
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A201",A92,65,51,0.7846153846153846
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A201",A93,144,108,0.75
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A201",A94,18,15,0.8333333333333334
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A201",A95,0,0,
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A202",A91,0,0,
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A202",A92,1,1,1.0
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A202",A93,9,9,1.0
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A202",A94,3,3,1.0
+conditional_statistical_parity,selection_rate,"age_group=>=25, foreign_worker=A202",A95,0,0,

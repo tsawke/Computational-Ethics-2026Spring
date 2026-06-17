@@ -1,0 +1,619 @@
+# Assignment 2 代码逐行讲解（Line-by-line Walkthrough）
+
+这份文档（document）是放在 `Assignment-II` 根目录（root directory）的额外说明（extra report），不是正式提交材料（submission material）。
+
+讲解对象（target file）是：`submission/assignment2_bias_assessment.py`
+
+写法说明（style note）：
+
+- 以中文为主（Chinese-first）
+- 关键术语（keywords）会补英文括注（English in parentheses）
+- 重点是逐行解释（line-by-line explanation）代码在做什么、为什么这样写
+
+## 第 1-55 行：导入（imports）和常量（constants）
+
+- 第 1 行：导入（import）`combinations`，后面用它生成两两组合（pairwise combinations）。
+- 第 2 行：导入（import）`Path`，后面用它处理路径（path handling）。
+- 第 3 行：空行，用来把两组导入（imports）分开，提升可读性（readability）。
+- 第 4 行：导入（import）`numpy` 并命名为 `np`，后面用来处理数值（numerical values）和 `np.inf`。
+- 第 5 行：导入（import）`pandas` 并命名为 `pd`，这是整份脚本的数据表（dataframe）核心库。
+- 第 6 行：导入（import）`ColumnTransformer`，后面用它给不同类型的列（columns）做不同预处理（preprocessing）。
+- 第 7 行：导入（import）`LogisticRegression`，这是本作业使用的基线模型（baseline model）。
+- 第 8 行：导入（import）`accuracy_score` 和 `confusion_matrix`，用来做基础模型评估（basic evaluation）。
+- 第 9 行：导入（import）`train_test_split`，用来切分训练集（training set）和测试集（test set）。
+- 第 10 行：导入（import）`Pipeline`，用来把预处理（preprocessing）和模型（model）连起来。
+- 第 11 行：导入（import）`OneHotEncoder` 和 `StandardScaler`，分别处理类别特征（categorical features）和数值特征（numerical features）。
+- 第 12 行：空行，用来结束导入区（import block）。
+- 第 13 行：空行，用来把导入区（imports）和常量区（constants）分开。
+- 第 14 行：开始定义（define）`COLUMN_NAMES` 列名列表（column name list）。
+- 第 15 行：第 1 列命名为 `status_of_existing_checking_account`，表示现有支票账户状态（status of existing checking account）。
+- 第 16 行：第 2 列命名为 `duration`，表示贷款时长（duration）。
+- 第 17 行：第 3 列命名为 `credit_history`，表示信用历史（credit history）。
+- 第 18 行：第 4 列命名为 `purpose`，表示贷款用途（purpose）。
+- 第 19 行：第 5 列命名为 `credit_amount`，表示贷款金额（credit amount）。
+- 第 20 行：第 6 列命名为 `savings_account_bonds`，表示储蓄/债券信息（savings account / bonds）。
+- 第 21 行：第 7 列命名为 `present_employment_since`，表示当前工作年限（present employment since）。
+- 第 22 行：第 8 列命名为 `installment_rate_in_percentage_of_disposable_income`，表示分期付款占可支配收入比例（installment rate in percentage of disposable income）。
+- 第 23 行：第 9 列命名为 `personal_status_and_sex`，表示个人状态与性别（personal status and sex）。
+- 第 24 行：第 10 列命名为 `other_debtors_guarantors`，表示其他债务人/担保人（other debtors / guarantors）。
+- 第 25 行：第 11 列命名为 `present_residence_since`，表示现住址居住年限（present residence since）。
+- 第 26 行：第 12 列命名为 `property`，表示财产信息（property）。
+- 第 27 行：第 13 列命名为 `age`，表示年龄（age）。
+- 第 28 行：第 14 列命名为 `other_installment_plans`，表示其他分期计划（other installment plans）。
+- 第 29 行：第 15 列命名为 `housing`，表示住房情况（housing）。
+- 第 30 行：第 16 列命名为 `number_of_existing_credits_at_this_bank`，表示该银行现有信用数量（number of existing credits at this bank）。
+- 第 31 行：第 17 列命名为 `job`，表示工作类型（job）。
+- 第 32 行：第 18 列命名为 `number_of_people_being_liable_to_provide_maintenance_for`，表示需要赡养人数（number of people liable for maintenance）。
+- 第 33 行：第 19 列命名为 `telephone`，表示电话情况（telephone）。
+- 第 34 行：第 20 列命名为 `foreign_worker`，表示是否为外籍工人（foreign worker）。
+- 第 35 行：第 21 列命名为 `credit_risk`，这是目标变量（target variable）。
+- 第 36 行：关闭（close）`COLUMN_NAMES` 列表（list）。
+- 第 37 行：空行，用来分隔下一个字典（dictionary）。
+- 第 38 行：开始定义（define）`PERSONAL_STATUS_LABELS` 字典（dictionary）。
+- 第 39 行：把 `A91` 映射（map）为 `male_divorced_separated`，方便结果表（result table）阅读。
+- 第 40 行：把 `A92` 映射（map）为 `female_divorced_separated_married`。
+- 第 41 行：把 `A93` 映射（map）为 `male_single`。
+- 第 42 行：把 `A94` 映射（map）为 `male_married_widowed`。
+- 第 43 行：把 `A95` 映射（map）为 `female_single`，虽然本数据里没有实际出现（observed）。
+- 第 44 行：关闭（close）这个字典（dictionary）。
+- 第 45 行：空行，用来分隔下一个字典（dictionary）。
+- 第 46 行：开始定义（define）`FOREIGN_WORKER_LABELS` 字典（dictionary）。
+- 第 47 行：把 `A201` 映射（map）为 `yes`。
+- 第 48 行：把 `A202` 映射（map）为 `no`。
+- 第 49 行：关闭（close）这个字典（dictionary）。
+- 第 50 行：空行，用来分隔年龄分箱（age bins）配置。
+- 第 51 行：定义（define）`AGE_BINS`，表示年龄分箱边界（bin edges）；最后一个 `np.inf` 表示正无穷（positive infinity）。
+- 第 52 行：定义（define）`AGE_BIN_LABELS`，表示每个年龄箱（age bin）的标签（labels）。
+- 第 53 行：空行，用来分隔随机种子（random seed）和测试比例（test size）。
+- 第 54 行：把 `RANDOM_STATE` 设为 `42`，用于结果复现（reproducibility）。
+- 第 55 行：把 `TEST_SIZE` 设为 `0.2`，表示测试集比例（test split ratio）是 20%。
+
+## 第 58-125 行：标签函数（label helper）、打印函数（print helper）、保存函数（save helper）、数据读取（data loading）、列类型识别（column type classification）
+
+- 第 58 行：这是一条注释（comment），说明下面的函数用于把编码值（coded value）转成更好读的标签（readable label）。
+- 第 59 行：定义（define）函数 `format_group_label(column_name, value)`，接收列名（column name）和值（value）。
+- 第 60 行：如果列名（column name）是 `personal_status_and_sex`，就进入第一个分支（branch）。
+- 第 61 行：从 `PERSONAL_STATUS_LABELS` 字典里查找（lookup）对应标签（label）；如果没有，就返回原值（original value）。
+- 第 62 行：如果前一个条件不满足，再检查是否是 `foreign_worker`。
+- 第 63 行：从 `FOREIGN_WORKER_LABELS` 字典里查找（lookup）对应标签（label）；找不到也返回原值（original value）。
+- 第 64 行：如果两个特殊列（special columns）都不是，就把值（value）转成字符串（string）返回。
+- 第 65 行：空行，结束这个函数块（function block）。
+- 第 67 行：注释（comment），说明下面的函数用于打印标题（title）。
+- 第 68 行：定义（define）函数 `print_heading(title)`。
+- 第 69 行：先打印一个换行（newline）再打印若干个 `=`，数量由标题长度（title length）决定。
+- 第 70 行：打印真正的标题文本（title text）。
+- 第 71 行：再打印一行相同长度的 `=`，形成上下边框（border）。
+- 第 72 行：空行，结束这个函数块（function block）。
+- 第 74 行：注释（comment），说明下面的函数用于保存 CSV（save csv）。
+- 第 75 行：定义（define）函数 `save_csv(dataframe, output_path)`。
+- 第 76 行：先复制（copy）一份 `dataframe`，避免直接修改原对象（original object）。
+- 第 77 行：找出数值列（numeric columns），后面只对这些列做四舍五入（rounding）。
+- 第 78 行：把所有数值列（numeric columns）保留到小数点后 4 位（4 decimals）。
+- 第 79 行：把处理后的表（dataframe）写入（write）CSV 文件，且不保存索引（index=False）。
+- 第 80 行：空行，结束这个函数块（function block）。
+- 第 82 行：注释（comment），说明下面的函数会读取原始数据（raw data）并生成辅助列（helper columns）。
+- 第 83 行：定义（define）函数 `load_dataset(data_path)`。
+- 第 84 行：用 `pd.read_csv` 读取（read）原始文件（raw file）；`sep=r"\\s+"` 表示按空白字符（whitespace）切分，`header=None` 表示文件本身没有表头（header），`names=COLUMN_NAMES` 表示手动指定列名（column names）。
+- 第 85 行：注释（comment），说明目标重映射（target remapping）的规则。
+- 第 86 行：生成新列（new column）`y`；如果 `credit_risk == 1` 就记为 1，否则记为 0，这样正类（positive class）就是好信用（good credit）。
+- 第 87 行：注释（comment），说明下面要创建用于 CSP 的年龄分组（age groups）。
+- 第 88 行：开始用 `pd.cut` 对 `age` 做分箱（binning）。
+- 第 89 行：指定被分箱的原始列（raw column）是 `df["age"]`。
+- 第 90 行：使用前面定义好的 `AGE_BINS` 作为分箱边界（bin edges）。
+- 第 91 行：使用 `AGE_BIN_LABELS` 作为每个分箱的标签（labels）。
+- 第 92 行：`include_lowest=True` 表示把最小值（minimum value）也包含在第一个箱（first bin）里。
+- 第 93 行：`right=True` 表示区间（interval）右端点闭合（right-closed）。
+- 第 94 行：关闭（close）`pd.cut` 这段调用（call）。
+- 第 95 行：返回（return）处理后的 `df`。
+- 第 96 行：空行，结束这个函数块（function block）。
+- 第 98 行：注释（comment），说明下面的函数用于判断列类型（column type）。
+- 第 99 行：定义（define）函数 `classify_column_types(df)`。
+- 第 100 行：先建一个空列表（empty list）`rows`，后面逐列（column by column）往里放结果。
+- 第 101 行：遍历（loop through）`COLUMN_NAMES` 里的每一列（each column）。
+- 第 102 行：如果当前列（current column）是 `credit_risk`，单独处理。
+- 第 103 行：把它标记为目标（target）。
+- 第 104 行：如果不是目标列（target），再检查这一列是不是数值类型（numeric dtype）。
+- 第 105 行：如果它的唯一值个数（number of unique values）等于 2，就认为它是二元（binary）。
+- 第 106 行：把这种情况标记为 `binary`。
+- 第 107 行：如果数值列（numeric column）的唯一值不止 2，就进入这个分支（branch）。
+- 第 108 行：把这种情况标记为连续/数值型（continuous / numerical）。
+- 第 109 行：如果当前列不是数值类型（non-numeric），就进入这个分支（branch）。
+- 第 110 行：再次检查这类非数值列（non-numeric column）是否只有 2 个唯一值（two unique values）。
+- 第 111 行：如果是，就把它也标记为二元（binary）。
+- 第 112 行：如果不是二元（binary），就进入最后一个分支（branch）。
+- 第 113 行：把它标记为多类别（multi-categorical）。
+- 第 114 行：空行，用来分隔类型判断（type check）和示例值（example values）提取。
+- 第 115 行：把这一列前 5 个唯一值（first 5 unique values）拼成一个字符串（string），方便结果表查看。
+- 第 116 行：往 `rows` 里添加（append）一条记录（record）。
+- 第 117 行：开始写这一条记录（record）的字典（dictionary）。
+- 第 118 行：保存当前列名（column name）。
+- 第 119 行：保存当前列类型（column type）。
+- 第 120 行：保存当前列的唯一值数量（nunique）。
+- 第 121 行：保存示例值（example values）。
+- 第 122 行：关闭（close）这条字典记录（dictionary record）。
+- 第 123 行：关闭（close）`rows.append(...)`。
+- 第 124 行：空行，表示这一轮循环（loop iteration）结束。
+- 第 125 行：把 `rows` 转成 `DataFrame` 并返回（return）。
+
+## 第 128-227 行：数据平衡说明（balance note）、敏感属性汇总（sensitive summary）、比率（ratio）、两两汇总（pairwise summary）
+
+- 第 128 行：注释（comment），说明下面的函数会给样本分布（sample distribution）一个简单描述（simple note）。
+- 第 129 行：定义（define）函数 `balance_comment(counts)`。
+- 第 130 行：如果组数（number of groups）小于等于 1，就进入这个分支（branch）。
+- 第 131 行：返回（return）只有一个观察到的组（only one observed group）。
+- 第 132 行：空行，用来分隔特殊情况（special case）和正常情况（normal case）。
+- 第 133 行：计算最大组（largest group）和最小组（smallest group）的样本数比值（ratio）。
+- 第 134 行：如果比值（ratio）不超过 1.5，就认为比较平衡（roughly balanced）。
+- 第 135 行：返回（return）`Roughly balanced.`。
+- 第 136 行：如果比值（ratio）不超过 3，就认为有一定不平衡（some imbalance）。
+- 第 137 行：返回（return）`Some imbalance.`。
+- 第 138 行：如果前两种情况都不是，就返回（return）明显不平衡（clearly imbalanced）。
+- 第 139 行：空行，结束这个函数块（function block）。
+- 第 141 行：注释（comment），说明下面的函数会汇总敏感属性（sensitive attributes）。
+- 第 142 行：定义（define）函数 `build_sensitive_group_summary(df)`。
+- 第 143 行：先建一个空列表（empty list）`rows`，后面逐组（group by group）装结果。
+- 第 144 行：空行，用来分隔变量定义（variable definition）。
+- 第 145 行：开始定义（define）`sensitive_specs` 列表（list）。
+- 第 146 行：指定第一个敏感属性（sensitive attribute）是 `personal_status_and_sex`，报告里也用同名（same report name）。
+- 第 147 行：指定第二个分析字段（analysis field）是 `age_bin`，但报告显示名（report name）写成 `age`。
+- 第 148 行：指定第三个敏感属性（sensitive attribute）是 `foreign_worker`。
+- 第 149 行：关闭（close）这个配置列表（config list）。
+- 第 150 行：空行，用来分隔配置（specs）和循环（loop）。
+- 第 151 行：开始遍历（loop through）每个敏感属性配置（sensitive spec）。
+- 第 152 行：计算当前字段（current field）的组别计数（group counts），包含缺失值（dropna=False），并按索引排序（sort_index）。
+- 第 153 行：计算当前字段（current field）的组别比例（group proportions），同样包含缺失值（dropna=False）并排序（sort_index）。
+- 第 154 行：调用 `balance_comment` 给当前字段生成平衡描述（balance description）。
+- 第 155 行：空行，用来分隔外层循环（outer loop）和内层循环（inner loop）。
+- 第 156 行：遍历（loop through）当前字段里每一个组值（group value）。
+- 第 157 行：创建布尔掩码（boolean mask），筛出这个组（group）的样本。
+- 第 158 行：计算这个组里的好信用个数（good credit count），也就是 `y == 1` 的数量。
+- 第 159 行：计算这个组里的坏信用个数（bad credit count），也就是 `y == 0` 的数量。
+- 第 160 行：往结果列表（result list）里添加（append）一条记录（record）。
+- 第 161 行：开始写这条记录的字典（dictionary）。
+- 第 162 行：保存敏感属性名称（attribute name）。
+- 第 163 行：保存组值（group value），并转成字符串（string）。
+- 第 164 行：调用 `format_group_label` 保存更易读的组标签（readable group label）。
+- 第 165 行：保存这个组的样本数（count）。
+- 第 166 行：保存这个组的样本占比（proportion）。
+- 第 167 行：保存好信用个数（good credit count）。
+- 第 168 行：保存坏信用个数（bad credit count）。
+- 第 169 行：计算并保存好信用率（good credit rate）。
+- 第 170 行：保存这个敏感属性的平衡描述（balance assessment）。
+- 第 171 行：关闭（close）字典（dictionary）。
+- 第 172 行：关闭（close）`rows.append(...)`。
+- 第 173 行：空行，表示一轮内层循环（inner loop）结束。
+- 第 174 行：把 `rows` 转成 `DataFrame` 并返回（return）。
+- 第 175 行：空行，结束这个函数块（function block）。
+- 第 177 行：注释（comment），说明下面的函数用于保持比率（ratio）落在 `[0, 1]`。
+- 第 178 行：定义（define）函数 `min_max_ratio(value_1, value_2)`。
+- 第 179 行：如果任一值（either value）是缺失值（NaN），就进入这个分支（branch）。
+- 第 180 行：返回（return）`np.nan`，表示这对值（pair）没法计算比率（ratio）。
+- 第 181 行：空行，用来分隔缺失值处理（missing value handling）。
+- 第 182 行：取两个值（two values）中的较大值（max value）。
+- 第 183 行：取两个值（two values）中的较小值（min value）。
+- 第 184 行：空行，用来分隔正常计算（normal calculation）和特殊情况（special case）。
+- 第 185 行：如果较大值（max value）恰好是 0，就进入这个分支（branch）。
+- 第 186 行：返回（return）1.0，表示两个值都为 0 时把比率（ratio）看作完全相同（identical）。
+- 第 187 行：注释（comment），写出实际公式（formula）。
+- 第 188 行：返回（return）`min_value / max_value`。
+- 第 189 行：空行，结束这个函数块（function block）。
+- 第 191 行：注释（comment），说明下面的函数要取出最小/最大差异（difference）和比率（ratio）。
+- 第 192 行：定义（define）函数 `summarize_pairwise(pairwise_df, difference_column, ratio_column)`。
+- 第 193 行：开始返回（return）一个字典（dictionary）。
+- 第 194 行：计算差异列（difference column）的最小值（minimum value）。
+- 第 195 行：计算差异列（difference column）的最大值（maximum value）。
+- 第 196 行：计算比率列（ratio column）的最小值（minimum value）。
+- 第 197 行：计算比率列（ratio column）的最大值（maximum value）。
+- 第 198 行：关闭（close）这个字典（dictionary）。
+- 第 199 行：空行，结束这个函数块（function block）。
+- 第 201 行：注释（comment），说明下面的函数要生成所有两两比较（all pairwise comparisons）。
+- 第 202 行：定义（define）函数 `make_pairwise_table(group_df, value_column, group_size_column)`。
+- 第 203 行：创建空列表（empty list）`rows`，存放成对比较（pairwise rows）。
+- 第 204 行：取出所有组名（group names）并转成列表（list）。
+- 第 205 行：空行，用来分隔初始化（initialization）和循环（loop）。
+- 第 206 行：对组名（groups）做两两组合（pairwise combinations）。
+- 第 207 行：从 `group_df` 中取出第一个组（first group）对应的那一行（row）。
+- 第 208 行：从 `group_df` 中取出第二个组（second group）对应的那一行（row）。
+- 第 209 行：取第一个组在指定指标列（metric column）上的值（value），并转成浮点数（float）。
+- 第 210 行：取第二个组在指定指标列（metric column）上的值（value），并转成浮点数（float）。
+- 第 211 行：空行，用来分隔取值（value extraction）和结果拼装（row construction）。
+- 第 212 行：往 `rows` 中添加（append）一条成对比较（pairwise comparison）。
+- 第 213 行：开始写这条比较记录（comparison record）的字典（dictionary）。
+- 第 214 行：保存第一个组的编码（coded group value）。
+- 第 215 行：保存第一个组的可读标签（readable label）。
+- 第 216 行：保存第一个组的样本数（group size）。
+- 第 217 行：保存第一个组的指标值（metric value）。
+- 第 218 行：保存第二个组的编码（coded group value）。
+- 第 219 行：保存第二个组的可读标签（readable label）。
+- 第 220 行：保存第二个组的样本数（group size）。
+- 第 221 行：保存第二个组的指标值（metric value）。
+- 第 222 行：计算并保存绝对差（absolute difference）。
+- 第 223 行：调用 `min_max_ratio` 计算并保存对称比率（symmetric ratio）。
+- 第 224 行：关闭（close）这条字典记录（dictionary record）。
+- 第 225 行：关闭（close）`rows.append(...)`。
+- 第 226 行：空行，表示一次成对比较（pairwise comparison）完成。
+- 第 227 行：把所有 `rows` 转成 `DataFrame` 并返回（return）。
+
+## 第 230-346 行：人口统计平等（demographic parity）、机会平等（equal opportunity）、均等化机会与错误率（equalized odds）
+
+- 第 230 行：注释（comment），说明下面的函数计算人口统计平等（demographic parity）。
+- 第 231 行：定义（define）函数 `demographic_parity_table(test_df)`。
+- 第 232 行：先建一个空列表（empty list）`rows`。
+- 第 233 行：遍历（loop through）测试集（test set）里实际出现的 `personal_status_and_sex` 组别（groups），并排序（sorted）。
+- 第 234 行：筛出（filter）当前组（current group）的测试样本（test samples）。
+- 第 235 行：计算这个组被预测为正类（predicted positive）的个数；因为 `y_pred` 是 0/1，所以直接求和（sum）即可。
+- 第 236 行：计算这个组的总样本数（group size）。
+- 第 237 行：往 `rows` 里添加（append）一条结果（result row）。
+- 第 238 行：开始写这条结果的字典（dictionary）。
+- 第 239 行：保存组编码（group code）。
+- 第 240 行：保存可读标签（readable label）。
+- 第 241 行：保存组大小（group size）。
+- 第 242 行：保存预测正类数量（predicted positive count）。
+- 第 243 行：注释（comment），说明下面这一列是预测正率（predicted positive rate）。
+- 第 244 行：计算选择率（selection rate），也就是 `predicted_positive_count / group_size`。
+- 第 245 行：关闭（close）这个字典（dictionary）。
+- 第 246 行：关闭（close）`rows.append(...)`。
+- 第 247 行：空行，表示一轮组别循环（group loop）结束。
+- 第 248 行：把 `rows` 转成 `metric_df`，作为人口统计平等（demographic parity）的组级表（group-level table）。
+- 第 249 行：调用 `make_pairwise_table`，基于 `selection_rate` 生成两两比较表（pairwise table）。
+- 第 250 行：返回（return）三个东西：组级表（group table）、两两表（pairwise table）、汇总值（summary stats）。
+- 第 251 行：空行，结束这个函数块（function block）。
+- 第 253 行：注释（comment），说明下面的函数计算机会平等（equal opportunity）。
+- 第 254 行：定义（define）函数 `equalized_opportunity_table(test_df)`。
+- 第 255 行：创建空列表（empty list）`rows`。
+- 第 256 行：遍历（loop through）测试集（test set）中所有观察到的组别（observed groups）。
+- 第 257 行：筛出（filter）当前组（current group）的测试样本。
+- 第 258 行：在当前组中再筛出真实正类（actual positives），也就是 `y == 1` 的样本。
+- 第 259 行：计算真实正类样本数（actual positive count）。
+- 第 260 行：计算这些真实正类里被预测成正类（true positive）的数量。
+- 第 261 行：注释（comment），说明下面这一列是真正例率（true positive rate）。
+- 第 262 行：计算 `true_positive_rate = true_positive_count / actual_positive_count`。
+- 第 263 行：空行，用来分隔计算（calculation）和记录（record creation）。
+- 第 264 行：往 `rows` 里添加（append）结果行（result row）。
+- 第 265 行：开始写字典（dictionary）。
+- 第 266 行：保存组编码（group code）。
+- 第 267 行：保存可读标签（readable label）。
+- 第 268 行：保存组样本数（group size）。
+- 第 269 行：保存真实正类数量（actual positive count）。
+- 第 270 行：保存真正例数量（true positive count）。
+- 第 271 行：保存真正例率（true positive rate）。
+- 第 272 行：关闭（close）字典（dictionary）。
+- 第 273 行：关闭（close）`rows.append(...)`。
+- 第 274 行：空行，表示一个组别（group）处理完成。
+- 第 275 行：把 `rows` 转成机会平等（equal opportunity）的组级表（group-level table）。
+- 第 276 行：调用 `make_pairwise_table`，围绕 `true_positive_rate` 生成两两比较（pairwise comparisons）。
+- 第 277 行：返回（return）组级表（group table）、两两表（pairwise table）和汇总值（summary stats）。
+- 第 278 行：空行，结束这个函数块（function block）。
+- 第 280 行：注释（comment），说明下面的函数计算均等化机会与错误率（equalized odds）。
+- 第 281 行：定义（define）函数 `equalized_odds_table(test_df)`。
+- 第 282 行：创建空列表（empty list）`rows`。
+- 第 283 行：遍历（loop through）测试集（test set）中的每个组别（group）。
+- 第 284 行：筛出（filter）当前组（current group）的样本。
+- 第 285 行：在当前组中筛出真实正类（actual positives）。
+- 第 286 行：在当前组中筛出真实负类（actual negatives）。
+- 第 287 行：空行，用来分隔样本切分（sample split）和率值计算（rate calculation）。
+- 第 288 行：计算真正例数量（true positive count）。
+- 第 289 行：计算假正例数量（false positive count）。
+- 第 290 行：注释（comment），说明下面这一列是真正例率（true positive rate）。
+- 第 291 行：计算 `true_positive_rate`。
+- 第 292 行：注释（comment），说明下面这一列是假正例率（false positive rate）。
+- 第 293 行：计算 `false_positive_rate`。
+- 第 294 行：空行，用来分隔率值（rates）和结果记录（result row）。
+- 第 295 行：往 `rows` 里添加（append）一条当前组（current group）的结果。
+- 第 296 行：开始写字典（dictionary）。
+- 第 297 行：保存组编码（group code）。
+- 第 298 行：保存组标签（group label）。
+- 第 299 行：保存组大小（group size）。
+- 第 300 行：保存真实正类数量（actual positive count）。
+- 第 301 行：保存真实负类数量（actual negative count）。
+- 第 302 行：保存真正例率（true positive rate）。
+- 第 303 行：保存假正例率（false positive rate）。
+- 第 304 行：关闭（close）字典（dictionary）。
+- 第 305 行：关闭（close）`rows.append(...)`。
+- 第 306 行：空行，表示当前组（current group）处理结束。
+- 第 307 行：把 `rows` 转成 `metric_df`，作为均等化机会与错误率（equalized odds）的组级表（group-level table）。
+- 第 308 行：空行，用来分隔组级结果（group-level results）和成对比较（pairwise comparisons）。
+- 第 309 行：创建空列表（empty list）`pairwise_rows`，专门存放组间比较（between-group comparisons）。
+- 第 310 行：取出所有组编码（group codes）组成列表（list）。
+- 第 311 行：遍历（loop through）所有两两组别组合（pairwise group combinations）。
+- 第 312 行：取出第一个组（group 1）在 `metric_df` 中的那一行（row）。
+- 第 313 行：取出第二个组（group 2）在 `metric_df` 中的那一行（row）。
+- 第 314 行：空行，用来分隔取行（row lookup）和提取数值（value extraction）。
+- 第 315 行：取出第一个组的真正例率（TPR）。
+- 第 316 行：取出第二个组的真正例率（TPR）。
+- 第 317 行：取出第一个组的假正例率（FPR）。
+- 第 318 行：取出第二个组的假正例率（FPR）。
+- 第 319 行：计算两组真正例率差（TPR difference）。
+- 第 320 行：计算两组假正例率差（FPR difference）。
+- 第 321 行：计算两组真正例率比值（TPR ratio），使用 `min_max_ratio`。
+- 第 322 行：计算两组假正例率比值（FPR ratio），使用 `min_max_ratio`。
+- 第 323 行：空行，用来分隔差值/比值计算（difference/ratio calculation）和结果记录（result row）。
+- 第 324 行：往 `pairwise_rows` 中添加（append）一条成对比较（pairwise comparison）。
+- 第 325 行：开始写字典（dictionary）。
+- 第 326 行：保存第一个组编码（group 1 code）。
+- 第 327 行：保存第一个组标签（group 1 label）。
+- 第 328 行：保存第二个组编码（group 2 code）。
+- 第 329 行：保存第二个组标签（group 2 label）。
+- 第 330 行：保存第一个组的 TPR。
+- 第 331 行：保存第二个组的 TPR。
+- 第 332 行：保存第一个组的 FPR。
+- 第 333 行：保存第二个组的 FPR。
+- 第 334 行：保存 TPR 差异（TPR difference）。
+- 第 335 行：保存 FPR 差异（FPR difference）。
+- 第 336 行：注释（comment），说明下面的汇总策略（summary rule）是“取更大的差、取更小的比”。
+- 第 337 行：把 `overall_difference` 定义为 `max(tpr_difference, fpr_difference)`，也就是更坏的差异（worse gap）。
+- 第 338 行：保存 TPR 比值（TPR ratio）。
+- 第 339 行：保存 FPR 比值（FPR ratio）。
+- 第 340 行：把 `overall_ratio` 定义为 `min(tpr_ratio, fpr_ratio)`，也就是更保守的比值（more conservative ratio）。
+- 第 341 行：关闭（close）字典（dictionary）。
+- 第 342 行：关闭（close）`pairwise_rows.append(...)`。
+- 第 343 行：空行，表示一组 pair（pair）处理完成。
+- 第 344 行：把 `pairwise_rows` 转成成对结果表（pairwise result table）。
+- 第 345 行：调用 `summarize_pairwise` 生成整体汇总（overall summary）。
+- 第 346 行：返回（return）组级表（group-level table）、成对表（pairwise table）和汇总值（summary）。
+
+## 第 349-445 行：条件统计平等（conditional statistical parity, CSP）
+
+- 第 349 行：注释（comment），说明下面的函数计算条件统计平等（conditional statistical parity, CSP）。
+- 第 350 行：定义（define）函数 `conditional_statistical_parity_table(test_df)`。
+- 第 351 行：注释（comment），说明这里的分层（strata）是 `age_bin x foreign_worker`。
+- 第 352 行：开始定义（define）`strata_df`，这里用了括号（parentheses）把链式调用（method chaining）包起来。
+- 第 353 行：对 `test_df` 做 `groupby` 分组（grouping）。
+- 第 354 行：指定三维分组键（group keys）：`age_bin`、`foreign_worker`、`personal_status_and_sex`。
+- 第 355 行：`observed=True` 表示只保留实际观察到的组（observed groups），不强行生成空组合（empty combinations）。
+- 第 356 行：关闭（close）`groupby(...)`。
+- 第 357 行：继续链式调用（chained call），开始做聚合（aggregation）。
+- 第 358 行：聚合出 `group_count`，即当前分层-组别（stratum-group）里的样本数（sample size）。
+- 第 359 行：聚合出 `predicted_positive_count`，即当前分层-组别里被预测为正类（predicted positive）的数量。
+- 第 360 行：关闭（close）`agg(...)`。
+- 第 361 行：把分组索引（group index）恢复成普通列（regular columns）。
+- 第 362 行：关闭（close）整个 `strata_df` 的链式定义（chained definition）。
+- 第 363 行：计算每个分层-组别（stratum-group）的选择率（selection rate）。
+- 第 364 行：空行，用来分隔 `strata_df` 和 `stratum_sizes`。
+- 第 365 行：开始定义（define）`stratum_sizes`，表示每个合法分层（legitimate stratum）的总样本量（total stratum size）。
+- 第 366 行：对 `test_df` 按 `age_bin` 和 `foreign_worker` 分组（groupby）。
+- 第 367 行：对每个分层（stratum）求样本数（size）。
+- 第 368 行：把这列样本数（size column）重命名（rename）为 `stratum_size`。
+- 第 369 行：把索引（index）还原成普通列（columns）。
+- 第 370 行：关闭（close）这个链式调用（chained call）。
+- 第 371 行：把 `stratum_sizes` 合并（merge）回 `strata_df`，这样每一条分层-组别记录（stratum-group row）都知道自己所在分层（stratum）的总样本数。
+- 第 372 行：开始创建（create）一个字符串形式的 `stratum` 名称。
+- 第 373 行：把年龄分组（age bin）和 `foreign_worker` 值拼接（concatenate）成一个可读字符串（readable stratum label）。
+- 第 374 行：关闭（close）这个多行字符串拼接（string concatenation）。
+- 第 375 行：把 `foreign_worker` 编码（code）映射成可读标签（readable label）。
+- 第 376 行：把 `personal_status_and_sex` 编码（code）映射成可读标签（readable label）。
+- 第 377 行：空行，用来分隔分层表（strata table）构建和组级表（group-level table）构建。
+- 第 378 行：创建空列表（empty list）`group_rows`。
+- 第 379 行：遍历（loop through）在 `strata_df` 里实际出现的每个敏感组（sensitive group）。
+- 第 380 行：取出当前组（current group）在所有分层（all strata）中的记录（records）。
+- 第 381 行：注释（comment），说明下面做的是按分层加权平均（weighted average across strata）。
+- 第 382 行：用 `np.average` 计算当前组（current group）的加权条件选择率（weighted conditional selection rate），权重（weights）是 `stratum_size`。
+- 第 383 行：往 `group_rows` 里添加（append）一条组级结果（group-level result）。
+- 第 384 行：开始写字典（dictionary）。
+- 第 385 行：保存组编码（group code）。
+- 第 386 行：保存组标签（group label）。
+- 第 387 行：把当前组在所有分层中的 `group_count` 相加（sum），得到总样本数（group size）。
+- 第 388 行：统计当前组实际出现过多少个分层（observed strata）。
+- 第 389 行：保存当前组的加权条件选择率（weighted conditional selection rate）。
+- 第 390 行：关闭（close）字典（dictionary）。
+- 第 391 行：关闭（close）`group_rows.append(...)`。
+- 第 392 行：空行，表示一个组（group）处理完成。
+- 第 393 行：把 `group_rows` 转成组级结果表（group-level result table）`metric_df`。
+- 第 394 行：空行，用来分隔组级表（group-level table）和成对比较（pairwise comparisons）。
+- 第 395 行：创建空列表（empty list）`pairwise_rows`。
+- 第 396 行：取出组编码（group codes）形成列表（list）。
+- 第 397 行：遍历（loop through）所有两两组别（pairwise groups）。
+- 第 398 行：从 `strata_df` 中选出第一个组（group 1）的记录（records）。
+- 第 399 行：继续这个筛选（filter），条件是 `personal_status_and_sex == group_1`。
+- 第 400 行：只保留后面比较需要的几列（needed columns）。
+- 第 401 行：开始重命名（rename）第一个组的列名（column names）。
+- 第 402 行：开始写重命名字典（rename dictionary）。
+- 第 403 行：把 `group_count` 改名为 `group_1_count`。
+- 第 404 行：把 `selection_rate` 改名为 `group_1_selection_rate`。
+- 第 405 行：关闭（close）重命名字典（rename dictionary）。
+- 第 406 行：关闭（close）第一个组的数据准备（group 1 preparation）。
+- 第 407 行：开始准备第二个组（group 2）的分层数据（strata data）。
+- 第 408 行：筛出第二个组（group 2）的记录（records）。
+- 第 409 行：只保留比较所需列（needed columns）。
+- 第 410 行：开始重命名（rename）第二个组的列名（column names）。
+- 第 411 行：开始写第二个重命名字典（rename dictionary）。
+- 第 412 行：把 `group_count` 改名为 `group_2_count`。
+- 第 413 行：把 `selection_rate` 改名为 `group_2_selection_rate`。
+- 第 414 行：关闭（close）这个重命名字典（rename dictionary）。
+- 第 415 行：关闭（close）第二个组的数据准备（group 2 preparation）。
+- 第 416 行：把两个组的数据（two group tables）按 `stratum` 和 `stratum_size` 做内连接（inner join），只保留双方都出现的共同分层（shared strata）。
+- 第 417 行：空行，用来分隔共同分层（shared strata）和加权比较（weighted comparison）。
+- 第 418 行：注释（comment），说明这里只比较共同出现的分层（shared strata）。
+- 第 419 行：开始计算第一个组在共同分层（shared strata）上的加权选择率（weighted selection rate）。
+- 第 420 行：用共同分层的总样本数（common `stratum_size`）作为权重（weights）。
+- 第 421 行：关闭（close）这个 `np.average(...)`。
+- 第 422 行：开始计算第二个组在共同分层（shared strata）上的加权选择率（weighted selection rate）。
+- 第 423 行：同样使用共同分层的总样本数（common `stratum_size`）做权重（weights）。
+- 第 424 行：关闭（close）第二个 `np.average(...)`。
+- 第 425 行：空行，用来分隔权重计算（weighted calculation）和结果记录（result row）。
+- 第 426 行：往 `pairwise_rows` 里添加（append）一条成对比较结果（pairwise result）。
+- 第 427 行：开始写字典（dictionary）。
+- 第 428 行：保存第一个组编码（group 1 code）。
+- 第 429 行：保存第一个组标签（group 1 label）。
+- 第 430 行：保存第二个组编码（group 2 code）。
+- 第 431 行：保存第二个组标签（group 2 label）。
+- 第 432 行：保存共同分层数量（common strata count）。
+- 第 433 行：保存第一个组在共同分层里的样本总数（group 1 samples in common strata）。
+- 第 434 行：保存第二个组在共同分层里的样本总数（group 2 samples in common strata）。
+- 第 435 行：保存第一个组的加权选择率（weighted selection rate）。
+- 第 436 行：保存第二个组的加权选择率（weighted selection rate）。
+- 第 437 行：保存二者的绝对差（absolute difference）。
+- 第 438 行：调用 `min_max_ratio` 保存二者的对称比率（symmetric ratio）。
+- 第 439 行：关闭（close）字典（dictionary）。
+- 第 440 行：关闭（close）`pairwise_rows.append(...)`。
+- 第 441 行：空行，表示一对组别（one group pair）处理完成。
+- 第 442 行：把 `pairwise_rows` 转成成对结果表（pairwise result table）。
+- 第 443 行：开始返回（return）四个对象（objects）。
+- 第 444 行：把 `pairwise_df` 和对应列名（column names）传给 `summarize_pairwise`，得到总体汇总（overall summary）。
+- 第 445 行：关闭（close）整个返回表达式（return expression）。
+
+## 第 448-474 行：模型流水线（model pipeline）和公平性汇总（fairness summary）
+
+- 第 448 行：注释（comment），说明下面的函数负责构建模型流水线（model pipeline）。
+- 第 449 行：定义（define）函数 `build_model(X_train)`。
+- 第 450 行：从训练特征（training features）里找出所有类别列（categorical columns），并转成列表（list）。
+- 第 451 行：从训练特征（training features）里找出所有非类别列（non-categorical columns），也就是数值列（numerical columns）。
+- 第 452 行：空行，用来分隔列选择（column selection）和预处理器（preprocessor）定义。
+- 第 453 行：注释（comment），说明类别列（categorical columns）做独热编码（one-hot encoding），数值列（numerical columns）做标准化（scaling）。
+- 第 454 行：开始定义（define）`preprocessor`，它是一个列转换器（ColumnTransformer）。
+- 第 455 行：开始写 `transformers` 列表（list）。
+- 第 456 行：第一个转换器（transformer）叫 `categorical`，对类别列（categorical features）使用 `OneHotEncoder`；`handle_unknown="ignore"` 表示遇到未见类别（unknown category）时忽略而不是报错（error），`sparse_output=False` 表示输出稠密矩阵（dense output）。
+- 第 457 行：第二个转换器（transformer）叫 `numerical`，对数值列（numerical features）使用 `StandardScaler`。
+- 第 458 行：关闭（close）`transformers` 列表（list）。
+- 第 459 行：关闭（close）`ColumnTransformer(...)`。
+- 第 460 行：空行，用来分隔预处理器（preprocessor）和流水线（pipeline）返回值。
+- 第 461 行：开始返回（return）一个 `Pipeline`。
+- 第 462 行：开始写 `steps` 列表（step list）。
+- 第 463 行：第一步（step 1）叫 `preprocessor`，使用刚才构建的预处理器（preprocessor）。
+- 第 464 行：第二步（step 2）叫 `model`，使用 `LogisticRegression(max_iter=1000)`；这里把最大迭代次数（maximum iterations）设成 1000，避免收敛（convergence）不够。
+- 第 465 行：关闭（close）`steps` 列表（list）。
+- 第 466 行：关闭（close）整个 `Pipeline(...)`。
+- 第 467 行：空行，结束这个函数块（function block）。
+- 第 469 行：注释（comment），说明下面的函数用于合并公平性汇总（fairness summaries）。
+- 第 470 行：定义（define）函数 `build_fairness_summary(summary_map)`。
+- 第 471 行：创建空列表（empty list）`rows`。
+- 第 472 行：遍历（loop through）`summary_map` 里的每一个指标名（metric name）和对应值（summary values）。
+- 第 473 行：把指标名（metric name）和该指标的汇总值（summary stats）合成一条字典（dictionary），然后追加到 `rows`。
+- 第 474 行：把 `rows` 转成 `DataFrame` 并返回（return）。
+
+## 第 477-595 行：主流程（main workflow）
+
+- 第 477 行：注释（comment），说明下面的 `main()` 会执行整个流程（full workflow）。
+- 第 478 行：定义（define）主函数 `main()`。
+- 第 479 行：用当前文件路径（current file path）反推作业根目录（assignment root）。`Path(__file__).resolve().parent.parent` 的意思是：先取当前脚本（current script）的绝对路径（absolute path），再上移两层目录（two parent levels）。
+- 第 480 行：拼出原始数据文件（raw dataset file）的路径（path）。
+- 第 481 行：拼出结果目录（results directory）的路径（path）。
+- 第 482 行：如果结果目录（results directory）不存在，就创建（create）它；`parents=True` 表示必要时把上层目录（parent directories）也一起建好，`exist_ok=True` 表示目录已存在时不要报错（error）。
+- 第 483 行：空行，用来分隔路径准备（path setup）和数据读取（data loading）。
+- 第 484 行：调用 `load_dataset(dataset_path)` 读取并处理数据（data loading + helper columns）。
+- 第 485 行：空行，用来分隔数据读取（loading）和基础分析（basic analysis）。
+- 第 486 行：调用 `classify_column_types(df)`，生成列类型表（column type table）。
+- 第 487 行：调用 `build_sensitive_group_summary(df)`，生成敏感组汇总表（sensitive group summary table）。
+- 第 488 行：空行，用来分隔基础分析（basic analysis）和建模数据（model data）准备。
+- 第 489 行：注释（comment），说明不能把敏感列（sensitive column）放进模型输入（model input）`X`。
+- 第 490 行：从 `df` 中删掉（drop）`personal_status_and_sex`、`credit_risk`、`y`、`age_bin`，剩下的列就是模型输入（model input）`X`。
+- 第 491 行：把目标列（target column）`y` 单独取出来。
+- 第 492 行：空行，用来分隔特征/标签（features/labels）和数据切分（data split）。
+- 第 493 行：开始调用 `train_test_split(...)`。
+- 第 494 行：第一个输入（argument）是 `X`。
+- 第 495 行：第二个输入（argument）是 `y`。
+- 第 496 行：第三个输入（argument）是 `df.index`，这样就能保留原始行索引（original row indices），后面把预测值（predictions）接回原测试样本（original test rows）。
+- 第 497 行：设置测试集比例（test size）为 `TEST_SIZE`。
+- 第 498 行：设置随机种子（random state）为 `RANDOM_STATE`。
+- 第 499 行：`stratify=y` 表示按标签（label）分层抽样（stratified split），让训练集（training set）和测试集（test set）的正负类比例（class ratio）更接近原始数据（original data）。
+- 第 500 行：关闭（close）`train_test_split(...)`。
+- 第 501 行：空行，用来分隔数据切分（data split）和模型训练（model training）。
+- 第 502 行：调用 `build_model(X_train)`，构建预处理+模型流水线（preprocessing + model pipeline）。
+- 第 503 行：用训练集（training set）拟合（fit）模型。
+- 第 504 行：用训练好的模型（trained model）在测试集（test set）上做预测（predict）。
+- 第 505 行：空行，用来分隔预测（prediction）和测试结果表（test result table）整理。
+- 第 506 行：注释（comment），说明下面要把预测值（predictions）接回测试数据（test data）。
+- 第 507 行：按照测试索引（test indices）从原始 `df` 里取出测试子集（test subset），并复制（copy）成 `test_results_df`。
+- 第 508 行：把真实标签（true labels）`y_test` 放回 `test_results_df`。
+- 第 509 行：把预测标签（predicted labels）`y_pred` 放回 `test_results_df`。
+- 第 510 行：新增（add）`credit_risk_pred` 列；如果 `y_pred == 1` 就映射回原始标签（original label）`1`，否则映射为 `2`。
+- 第 511 行：开始创建（create）`credit_risk_pred_label` 这列。
+- 第 512 行：如果 `y_pred == 1` 就写入字符串（string）`good`，否则写入 `bad`。
+- 第 513 行：关闭（close）这个多行 `np.where(...)`。
+- 第 514 行：空行，用来分隔测试结果表（test result table）和公平性计算（fairness computation）。
+- 第 515 行：开始同时接收（unpack）人口统计平等（demographic parity）的三个输出（outputs）。
+- 第 516 行：调用 `demographic_parity_table(test_results_df)`。
+- 第 517 行：关闭（close）这个多行赋值（multi-line assignment）。
+- 第 518 行：开始接收机会平等（equalized opportunity）的三个输出（outputs）。
+- 第 519 行：调用 `equalized_opportunity_table(test_results_df)`。
+- 第 520 行：关闭（close）这个多行赋值（multi-line assignment）。
+- 第 521 行：开始接收均等化机会与错误率（equalized odds）的三个输出（outputs）。
+- 第 522 行：把 `test_results_df` 传给 `equalized_odds_table(...)`。
+- 第 523 行：关闭（close）这个函数调用（function call）。
+- 第 524 行：开始接收条件统计平等（CSP）的四个输出（outputs）。
+- 第 525 行：把 `test_results_df` 传给 `conditional_statistical_parity_table(...)`。
+- 第 526 行：关闭（close）这个函数调用（function call）。
+- 第 527 行：空行，用来分隔各个指标（metrics）结果和总汇总（overall summary）。
+- 第 528 行：开始调用 `build_fairness_summary(...)`。
+- 第 529 行：开始写传入的字典（dictionary）。
+- 第 530 行：把人口统计平等（demographic parity）的汇总（summary）放进去。
+- 第 531 行：把均等化机会与错误率（equalized odds）的汇总（summary）放进去。
+- 第 532 行：把机会平等（equalized opportunity）的汇总（summary）放进去。
+- 第 533 行：把条件统计平等（conditional statistical parity）的汇总（summary）放进去。
+- 第 534 行：关闭（close）这个字典（dictionary）。
+- 第 535 行：关闭（close）`build_fairness_summary(...)`。
+- 第 536 行：空行，用来分隔汇总表（summary table）和 CSV 保存（csv saving）。
+- 第 537 行：保存（save）列类型结果（column type result）到 `column_types.csv`。
+- 第 538 行：保存（save）敏感组汇总（sensitive group summary）到 `sensitive_group_summary.csv`。
+- 第 539 行：保存（save）测试预测结果（test predictions）到 `test_predictions.csv`。
+- 第 540 行：保存（save）人口统计平等（demographic parity）组级表（group-level table）。
+- 第 541 行：保存（save）人口统计平等（demographic parity）两两比较表（pairwise table）。
+- 第 542 行：保存（save）均等化机会与错误率（equalized odds）组级表（group-level table）。
+- 第 543 行：保存（save）均等化机会与错误率（equalized odds）两两比较表（pairwise table）。
+- 第 544 行：保存（save）机会平等（equalized opportunity）组级表（group-level table）。
+- 第 545 行：保存（save）机会平等（equalized opportunity）两两比较表（pairwise table）。
+- 第 546 行：开始保存（save）条件统计平等（conditional statistical parity）组级表（group-level table）。
+- 第 547 行：传入要保存的 `conditional_statistical_parity_df`。
+- 第 548 行：指定保存路径（output path）为 `conditional_statistical_parity.csv`。
+- 第 549 行：关闭（close）这个多行保存调用（multi-line save call）。
+- 第 550 行：开始保存（save）条件统计平等（conditional statistical parity）两两比较表（pairwise table）。
+- 第 551 行：传入 `conditional_statistical_parity_pairwise_df`。
+- 第 552 行：指定保存路径（output path）为 `conditional_statistical_parity_pairwise.csv`。
+- 第 553 行：关闭（close）这个多行保存调用（multi-line save call）。
+- 第 554 行：保存（save）CSP 的分层明细表（strata detail table）。
+- 第 555 行：保存（save）四个公平性指标（four fairness metrics）的总汇总表（overall summary table）。
+- 第 556 行：空行，用来分隔文件保存（file saving）和模型评估（model evaluation）。
+- 第 557 行：计算测试集准确率（test accuracy）。
+- 第 558 行：计算混淆矩阵（confusion matrix）。
+- 第 559 行：空行，用来分隔评估（evaluation）和控制台输出（console output）。
+- 第 560 行：打印标题（heading）`Column Types`。
+- 第 561 行：把列类型表（column types table）打印到控制台（console）。
+- 第 562 行：空行，用来分隔控制台输出块（console blocks）。
+- 第 563 行：打印标题（heading）`Sensitive Group Summary`。
+- 第 564 行：把敏感组汇总表（sensitive group summary table）打印到控制台（console）。
+- 第 565 行：空行，用来分隔控制台输出块（console blocks）。
+- 第 566 行：打印标题（heading）`Model Summary`。
+- 第 567 行：打印训练集大小（train size）。
+- 第 568 行：打印测试集大小（test size）。
+- 第 569 行：打印测试准确率（test accuracy），格式保留 4 位小数（4 decimals）。
+- 第 570 行：打印混淆矩阵（confusion matrix）的说明文字（description）。
+- 第 571 行：真正打印混淆矩阵（confusion matrix）。
+- 第 572 行：空行，用来分隔不同指标（metrics）的控制台输出。
+- 第 573 行：打印标题（heading）`Demographic Parity`。
+- 第 574 行：打印人口统计平等（demographic parity）的组级结果表（group-level result table）。
+- 第 575 行：把人口统计平等（demographic parity）的汇总字典（summary dict）先转成一行 `DataFrame` 再打印，便于对齐（alignment）。
+- 第 576 行：空行，用来分隔下一个指标（next metric）。
+- 第 577 行：打印标题（heading）`Equalized Odds`。
+- 第 578 行：打印均等化机会与错误率（equalized odds）的组级表（group-level table）。
+- 第 579 行：打印均等化机会与错误率（equalized odds）的汇总值（summary values）。
+- 第 580 行：空行，用来分隔下一个指标（next metric）。
+- 第 581 行：打印标题（heading）`Equalized Opportunity`。
+- 第 582 行：打印机会平等（equalized opportunity）的组级表（group-level table）。
+- 第 583 行：打印机会平等（equalized opportunity）的汇总值（summary values）。
+- 第 584 行：空行，用来分隔下一个指标（next metric）。
+- 第 585 行：打印标题（heading）`Conditional Statistical Parity`。
+- 第 586 行：打印条件统计平等（conditional statistical parity）的组级表（group-level table）。
+- 第 587 行：打印条件统计平等（conditional statistical parity）的汇总值（summary values）。
+- 第 588 行：空行，用来分隔最后一个输出块（last output block）。
+- 第 589 行：打印标题（heading）`Saved Files`。
+- 第 590 行：遍历（loop through）`results_dir` 里的所有 CSV 文件（csv files），并按文件名排序（sorted）。
+- 第 591 行：打印每个文件相对于作业根目录（assignment root）的相对路径（relative path）。
+- 第 592 行：空行，表示 `main()` 的主体（main body）结束。
+- 第 593 行：空行，用来分隔 `main()` 定义和程序入口（entry point）。
+- 第 594 行：这是 Python 常见入口判断（entry-point check）；只有当前脚本被直接运行（run directly）时才执行下面的 `main()`。
+- 第 595 行：调用 `main()`，正式启动整个作业流程（full assignment workflow）。
+
+## 最后总结（final summary）
+
+如果把整份脚本（script）压缩成一句话，它做的事情是：
+
+1. 读取原始数据（raw data）
+2. 做目标重映射（target remapping）和年龄分箱（age binning）
+3. 统计列类型（column types）与敏感组情况（sensitive group summary）
+4. 切分训练/测试集（train/test split）
+5. 用预处理流水线（preprocessing pipeline）+ 逻辑回归（Logistic Regression）训练模型（model）
+6. 在测试集（test set）上生成预测（predictions）
+7. 计算四种公平性指标（four fairness metrics）
+8. 保存结果表（result tables）并打印控制台摘要（console summary）
+
+这份文档（document）对应的是“怎么读懂代码（how to read the code）”，而 `submission/report.md` 对应的是“怎么解释实验结果（how to explain the results）”。

@@ -1,0 +1,2 @@
+selected_candidate,threshold_male,threshold_female,threshold_global,include_sex,objective,sliced_improved_count,gap_improved_count
+single__lgbm_r4_sex_joint_Female_b1p05|cal=sigmoid__w_1.00__sliced_group_threshold,0.4225,0.545,0.5,True,sliced_13_metrics_with_gap_score_guardrail,11,10

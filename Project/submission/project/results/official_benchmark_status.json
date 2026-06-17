@@ -1,0 +1,12 @@
+{
+  "mindiff_run": false,
+  "numpy": "1.26.4",
+  "official_benchmark_predictions_exported": true,
+  "official_tf_benchmark_run": true,
+  "platform": "Linux-4.18.0-348.23.1.el8_5.x86_64-x86_64-with-glibc2.28",
+  "python": "3.9.12",
+  "tensorflow": "2.15.1",
+  "tfma_analyze_raw_data_run": false,
+  "tfma_error": "import failed: ModuleNotFoundError(\"No module named 'tensorflow_model_analysis'\")",
+  "tfma_widget_run": false
+}

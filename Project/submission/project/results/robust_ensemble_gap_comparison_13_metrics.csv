@@ -1,0 +1,14 @@
+metric,benchmark_value,proposed_value,high_is_better,low_is_better,improved,benchmark_source
+accuracy,0.8205946685422351,0.8243586869990648,True,False,True,official
+balanced_accuracy,0.8230496594914463,0.8269757831700881,True,False,True,official
+auc,0.9016681493380253,0.904794514361912,True,False,True,official
+f1,0.8111770926543561,0.8154074844243719,True,False,True,official
+precision,0.7761484456482822,0.7791611040392437,True,False,True,official
+sex_accuracy_gap_abs,0.06345018805751912,0.0646174325827964,False,True,False,official
+sex_auc_gap_abs,0.053213742056031355,0.05410243779330137,False,True,False,official
+selection_rate_gap_abs,0.0673339869757158,0.056419187985429164,False,True,True,official
+false_negative_rate_gap_abs,0.0885044803763209,0.07680944198542275,False,True,True,official
+false_positive_rate_gap_abs,0.036120558224918276,0.047543616737187266,False,True,False,official
+true_positive_rate_gap_abs,0.08850448037632086,0.07680944198542272,False,True,True,official
+equalized_odds_gap,0.08850448037632086,0.07680944198542272,False,True,True,official
+average_odds_gap,0.06231251930061957,0.062176529361304994,False,True,True,official

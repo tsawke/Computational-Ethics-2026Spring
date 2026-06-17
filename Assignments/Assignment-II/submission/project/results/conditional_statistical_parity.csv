@@ -1,0 +1,6 @@
+group,group_label,group_size,observed_strata,weighted_conditional_selection_rate
+A91,male_divorced_separated,8,7,0.25
+A92,female_divorced_separated_married,60,27,0.7046
+A93,male_single,112,45,0.6974
+A94,male_married_widowed,20,15,0.8846
+A95,female_single,0,0,
