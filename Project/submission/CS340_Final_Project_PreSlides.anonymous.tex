@@ -1,0 +1,173 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+\usetheme{Madrid}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\graphicspath{{project/figures/}}
+
+\definecolor{GoodGreen}{RGB}{22,163,74}
+\definecolor{WarnOrange}{RGB}{217,119,6}
+\definecolor{DeepBlue}{RGB}{30,64,175}
+\definecolor{SoftGray}{RGB}{71,85,105}
+
+\title[CS340 Final Project]{CS340 Final Project}
+\subtitle{Bias Mitigation on ACSEmployment}
+\author{*** \and ***}
+\institute{CS340 Computational Ethics}
+\date{May 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+  \vspace{-0.35cm}
+  \centering
+  \small Sensitive attribute: \texttt{SEX} \quad Target: \texttt{EMPLOYED}
+\end{frame}
+
+\begin{frame}{Content}
+  \vspace{0.1cm}
+  \large
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Project flow}
+        \begin{enumerate}
+          \item Task and benchmark
+          \item Bias observation
+          \item Mitigation method
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Evaluation flow}
+        \begin{enumerate}
+          \setcounter{enumi}{3}
+          \item Sliced scorecard
+          \item Fairness tradeoff
+          \item Summary
+        \end{enumerate}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.35cm}
+  \begin{alertblock}{Main question}
+    Can we reduce the Male/Female error difference without losing predictive performance?
+  \end{alertblock}
+\end{frame}
+
+\begin{frame}{Task and Benchmark Bias}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.42\textwidth}
+      \textbf{Task setup}
+      \begin{itemize}
+        \item Dataset: ACSEmployment 2018 CA/TX
+        \item Rows: 646,917
+        \item Target: \texttt{EMPLOYED}
+        \item Sensitive attribute: \texttt{SEX}
+        \item Groups: Male and Female
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \textbf{Benchmark issue}
+      \begin{table}
+        \centering
+        \scriptsize
+        \begin{tabular}{lrrrr}
+          \toprule
+          Group & Acc & AUC & Sel & FNR \\
+          \midrule
+          Male & 0.8529 & 0.9245 & 0.5308 & 0.1090 \\
+          Female & 0.7894 & 0.8713 & 0.4634 & 0.1975 \\
+          \bottomrule
+        \end{tabular}
+      \end{table}
+      \vspace{0.1cm}
+      \textcolor{WarnOrange}{Female employed examples are missed more often.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Mitigation Method}
+  \begin{block}{Final pipeline}
+    Joint \texttt{(SEX, EMPLOYED)} reweighting + LightGBM + sigmoid calibration + group thresholds.
+  \end{block}
+  \vspace{0.2cm}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \textbf{Reweighting}
+      \begin{itemize}
+        \item Balance four group-label cells
+        \item Small Female-positive boost: 1.05
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{LightGBM}
+      \begin{itemize}
+        \item Strong tabular model
+        \item Supports sample weights
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{Post-processing}
+      \begin{itemize}
+        \item Sigmoid calibration
+        \item Male threshold: 0.4225
+        \item Female threshold: 0.5450
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.2cm}
+  \small \textcolor{SoftGray}{Limitation: the final decision rule uses \texttt{SEX} at inference time.}
+\end{frame}
+
+\begin{frame}{Evaluation Result}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.32\textwidth}
+      \textbf{Sliced rule}
+      \small
+      \begin{itemize}
+        \item Count only if Male and Female both improve
+        \item \texttt{example\_count} is equal
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{Final score}
+      \small
+      \begin{itemize}
+        \item \textcolor{GoodGreen}{11 / 13} sliced metrics improved
+        \item Failed: FPR and TNR
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.32\textwidth}
+      \textbf{Main gain}
+      \small
+      \begin{itemize}
+        \item Accuracy: 0.8206 $\to$ 0.8244
+        \item FNR gap: 0.0885 $\to$ 0.0768
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{0.1cm}
+  \centering
+  \includegraphics[width=\textwidth,height=0.61\textheight,keepaspectratio]{sliced_13_metric_scorecard.png}
+\end{frame}
+
+\begin{frame}{Summary}
+  \begin{block}{What improved}
+    The final model improves 11 of 13 sliced metrics and reduces the Female false-negative disadvantage.
+  \end{block}
+  \begin{block}{What changed ethically}
+    The model is less likely to miss employed Female examples, and the selection-rate gap becomes smaller.
+  \end{block}
+  \begin{alertblock}{What still needs caution}
+    It is not perfect fairness: FPR gap becomes worse, and using \texttt{SEX} plus group thresholds needs deployment review.
+  \end{alertblock}
+\end{frame}
+
+\end{document}
